@@ -1,0 +1,13 @@
+#cloud-config
+hostname: ${hostname}
+preserve_hostname: true
+
+users:
+  - name: ${ssh_user}
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+    groups: users, wheel
+
+
